@@ -1,6 +1,6 @@
 [package]
 name = "kindle-sync-gui"
-version = "0.1.0"
+version = "0.2.0"
 description = "Desktop Kindle notebook → SilverBullet sync"
 edition = "2021"
 

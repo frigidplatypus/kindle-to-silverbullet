@@ -34,7 +34,7 @@
         pkgs:
         pkgs.buildNpmPackage {
           pname = "kindle-sync-gui-frontend";
-          version = "0.1.0";
+          version = "0.2.0";
           src = pkgs.lib.cleanSourceWith {
             src = ./.;
             filter =
@@ -48,7 +48,7 @@
                 (toString ./src)
               ];
           };
-          npmDepsHash = "sha256-nKJtSTMPFYUTkSvsIOb1V0daJIPwrqlYaME/tKZd6G0=";
+          npmDepsHash = "sha256-hrbfTiqEsKNyaU1+1aCQ5gL8r8fpqcE4jBxKVebzdJQ=";
 
           # default buildPhase runs `npm run build` (tsc && vite) → dist/;
           # publish at $out root so frontendDist = "../dist" finds index.html.
@@ -83,7 +83,7 @@
         pkgs:
         pkgs.rustPlatform.buildRustPackage {
           pname = "kindle-sync-gui";
-          version = "0.1.0";
+          version = "0.2.0";
           src = pkgs.lib.cleanSourceWith {
             src = ./.;
             filter =
@@ -211,7 +211,7 @@
         in
         pkgs.stdenv.mkDerivation {
           pname = "kindle-sync-gui-appimage";
-          version = "0.1.0";
+          version = "0.2.0";
 
           # The AppImage is an ELF with an appended squashfs; stdenv's strip
           # and patchelf phases rewrite the ELF and drop the payload.
@@ -325,7 +325,7 @@
             ARCH=${arch} PATH="${tools.tool}/bin:$PATH" ${tools.tool}/bin/appimagetool \
               --runtime-file ${tools.runtime} \
               appdir \
-              Kindle_Sync-0.1.0-${arch}.AppImage
+              Kindle_Sync-0.2.0-${arch}.AppImage
 
             runHook postBuild
           '';
@@ -333,7 +333,7 @@
           installPhase = ''
             runHook preInstall
             mkdir -p $out/bin
-            cp Kindle_Sync-0.1.0-${arch}.AppImage $out/bin/
+            cp Kindle_Sync-0.2.0-${arch}.AppImage $out/bin/
             chmod +x $out/bin/*.AppImage
             runHook postInstall
           '';
